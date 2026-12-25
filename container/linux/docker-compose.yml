@@ -1,0 +1,133 @@
+name: basecamp
+
+services:
+  dev:
+    image: ${DOCKERHUB_USERNAME:?DOCKERHUB_USERNAME is required}/${DOCKERHUB_REPOSITORY:?DOCKERHUB_REPOSITORY is required}:${DOCKERHUB_TAG:-latest}
+    pull_policy: always
+    container_name: basecamp
+    hostname: basecamp
+    environment:
+      HOST_SSH_DIR: /mnt/host-ssh
+      DOCKER_CONFIG_DIR: /mnt/docker-config
+      SHARED_CONFIG_DIR: /mnt/shared-config
+      TZ: ${TZ:-Asia/Taipei}
+      LANG: ${LANG:-en_US.UTF-8}
+      LANGUAGE: ${LANGUAGE:-en_US:en}
+      LC_ALL: ${LC_ALL:-en_US.UTF-8}
+      GIT_USER_NAME: ${GIT_USER_NAME:-}
+      GIT_USER_EMAIL: ${GIT_USER_EMAIL:-}
+      GIT_SSH_KEY_NAME: ${GIT_SSH_KEY_NAME:-}
+      GIT_WORK_DIR: ${GIT_WORK_DIR:-}
+      GIT_WORK_USER_NAME: ${GIT_WORK_USER_NAME:-}
+      GIT_WORK_USER_EMAIL: ${GIT_WORK_USER_EMAIL:-}
+      GIT_WORK_SSH_KEY_NAME: ${GIT_WORK_SSH_KEY_NAME:-}
+      GIT_WORK_SSH_HOSTS: ${GIT_WORK_SSH_HOSTS:-}
+      PRIVATE_NUGET_SOURCES: ${PRIVATE_NUGET_SOURCES:-}
+      NUGET_USERNAME: ${NUGET_USERNAME:-}
+      NUGET_PASSWORD: ${NUGET_PASSWORD:-}
+    user: developer
+    ports:
+      - "${SSH_PORT:-2223}:22"
+    volumes:
+      - type: bind
+        source: ../docker
+        target: /mnt/docker-config
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ../../shared
+        target: /mnt/shared-config
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: "${HOST_SSH_DIR:-~/basecamp/ssh}"
+        target: /mnt/host-ssh
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: "${WORKSPACE_SOURCE_CODE_DIR:-~/basecamp/workspaces/SourceCode}"
+        target: /workspace/SourceCode
+        bind:
+          create_host_path: false
+      - type: bind
+        source: "${WORKSPACE_SHARED_DIR:-~/basecamp/workspaces/Shared}"
+        target: /workspace/Shared
+        bind:
+          create_host_path: false
+      - type: bind
+        source: "${P10K_CONFIG_DIR:-~/basecamp/backup/powerlevel10k}"
+        target: /home/developer/.config/powerlevel10k
+        bind:
+          create_host_path: false
+      - type: bind
+        source: "${GH_CONFIG_FILE:-~/basecamp/backup/.config/gh}"
+        target: /home/developer/.config/gh
+        bind:
+          create_host_path: false
+      - type: bind
+        source: "${busyprocess_CONFIG_FILE:-~/basecamp/backup/.config/busyprocess}"
+        target: /home/developer/.config/busyprocess
+        bind:
+          create_host_path: false
+      - type: bind
+        source: "${LAZYPROCESS_CONFIG_DIR:-~/basecamp/backup/.config/lazyprocess}"
+        target: /home/developer/.config/lazyprocess
+        bind:
+          create_host_path: false
+      - type: bind
+        source: "${COPILOT_CONFIG_FILE:-~/basecamp/backup/.copilot}"
+        target: /home/developer/.copilot
+        bind:
+          create_host_path: false
+      - type: bind
+        source: "${CODEX_CONFIG_FILE:-~/basecamp/backup/.codex}"
+        target: /home/developer/.codex
+        bind:
+          create_host_path: false
+      - type: bind
+        source: "${CLAUDE_SETTINGS_FILE:-~/basecamp/backup/.claude}"
+        target: /home/developer/.claude
+        bind:
+          create_host_path: false
+      - type: bind
+        source: "${CLAUDE_JSON:-~/basecamp/backup/.claude.json}"
+        target: /home/developer/.claude.json
+        bind:
+          create_host_path: false
+      - type: volume
+        source: codex-packages
+        target: /home/developer/.codex/packages
+      - type: volume
+        source: codex-tmp
+        target: /home/developer/.codex/tmp
+      - type: bind
+        source: "${GEMINI_CONFIG_FILE:-~/basecamp/backup/.gemini}"
+        target: /home/developer/.gemini
+        bind:
+          create_host_path: false
+      - type: bind
+        source: "${AGENTS_SKILLS_DIR:-~/basecamp/backup/.agents}"
+        target: /home/developer/.agents
+        bind:
+          create_host_path: false
+      - type: bind
+        source: "${DOCKER_SOCK:-/var/run/docker.sock}"
+        target: /var/run/docker.sock
+        bind:
+          create_host_path: false
+      - type: volume
+        source: ssh-host-keys
+        target: /etc/ssh
+    working_dir: /workspace
+    init: true
+    stdin_open: true
+    tty: true
+    restart: unless-stopped
+
+volumes:
+  codex-packages:
+  codex-tmp:
+  ssh-host-keys:

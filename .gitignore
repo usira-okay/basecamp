@@ -1,0 +1,14 @@
+# Windows 宿主機個人設定（請以 windows-host/config.example.ps1 為範本複製）
+windows-host/config.ps1
+
+# 容器環境變數、選填本機 Compose 擴充與持久化資料
+.env
+**/.env
+container/windows/docker-compose.override.yml
+container/linux/docker-compose.override.yml
+backup/
+**/backup/
+
+# Python 測試暫存
+__pycache__/
+*.py[cod]

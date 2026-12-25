@@ -1,0 +1,158 @@
+{
+	"$schema": "https://aka.ms/winget-packages.schema.2.0.json",
+	"CreationDate": "2023-01-04T12:35:23.947-00:00",
+	"Sources": [
+		{
+			"Packages": [
+				{
+					"//comment": "DevToys",
+					"PackageIdentifier": "9PGCV4V3BK4W"
+				},
+				{
+					"//comment": "華碩輸入法",
+					"PackageIdentifier": "9MT4L79Z1G0N"
+				},
+				{
+					"//comment": "LINE 桌面版",
+					"PackageIdentifier": "XPFCC4CD725961"
+				}
+			],
+			"SourceDetails": {
+				"Argument": "https://storeedgefd.dsx.mp.microsoft.com/v9.0",
+				"Identifier": "StoreEdgeFD",
+				"Name": "msstore",
+				"Type": "Microsoft.Rest"
+			}
+		},
+		{
+			"Packages": [
+				{
+					"PackageIdentifier": "Schniz.fnm"
+				},
+				{
+					"PackageIdentifier": "Google.Chrome"
+				},
+				{
+					"PackageIdentifier": "LINQPad.LINQPad.8"
+				},
+				{
+					"PackageIdentifier": "qishibo.AnotherRedisDesktopManager"
+				},
+				{
+					"PackageIdentifier": "NordSecurity.NordVPN"
+				},
+				{
+					"PackageIdentifier": "Microsoft.PowerToys"
+				},
+				{
+					"PackageIdentifier": "Microsoft.VisualStudioCode"
+				},
+				{
+					"PackageIdentifier": "NickeManarin.ScreenToGif"
+				},
+				{
+					"PackageIdentifier": "Bruno.Bruno"
+				},
+				{
+					"PackageIdentifier": "yt-dlp.yt-dlp"
+				},
+				{
+					"PackageIdentifier": "Gyan.FFmpeg"
+				},
+				{
+					"PackageIdentifier": "AutoHotkey.AutoHotkey"
+				},
+				{
+					"PackageIdentifier": "ShareX.ShareX"
+				},
+				{
+					"PackageIdentifier": "Ray-lea.Argus"
+				},
+				{
+					"PackageIdentifier": "Ookla.Speedtest.Desktop"
+				},
+				{
+					"PackageIdentifier": "Git.Git"
+				},
+				{
+					"PackageIdentifier": "Valve.Steam"
+				},
+				{
+					"PackageIdentifier": "Discord.Discord"
+				},
+				{
+					"PackageIdentifier": "OpenShot.OpenShot"
+				},
+				{
+					"PackageIdentifier": "OBSProject.OBSStudio"
+				},
+				{
+					"PackageIdentifier": "mRemoteNG.mRemoteNG"
+				},
+				{
+					"PackageIdentifier": "VideoLAN.VLC"
+				},
+				{
+					"PackageIdentifier": "7zip.7zip"
+				},
+				{
+					"PackageIdentifier": "Google.GoogleDrive"
+				},
+				{
+					"PackageIdentifier": "Fork.Fork"
+				},
+				{
+					"//comment": "for vscode plantuml extension",
+					"PackageIdentifier": "Microsoft.OpenJDK.25"
+				},
+				{
+					"//comment": "for vscode plantuml extension",
+					"PackageIdentifier": "Graphviz.Graphviz"
+				},
+				{
+					"PackageIdentifier": "Obsidian.Obsidian"
+				},
+				{
+					"PackageIdentifier": "NordSecurity.NordPass"
+				},
+				{
+					"PackageIdentifier": "GitHub.Cli"
+				},
+				{
+					"PackageIdentifier": "DBeaver.DBeaver.Community"
+				},
+				{
+					"PackageIdentifier": "Docker.DockerDesktop"
+				},
+				{
+					"PackageIdentifier": "Rustlang.Rustup"
+				},
+				{
+					"PackageIdentifier": "Microsoft.Coreutils"
+				},
+				{
+					"PackageIdentifier": "Microsoft.DotNet.SDK.10"
+				},
+				{
+					"PackageIdentifier": "Microsoft.DotNet.SDK.11"
+				},
+				{
+					"PackageIdentifier": "SlackTechnologies.Slack"
+				},
+				{
+					"PackageIdentifier": "astral-sh.uv"
+				},
+				{
+					"PackageIdentifier": "WinSCP.WinSCP"
+				}
+			],
+			"SourceDetails": {
+				"Argument": "https://cdn.winget.microsoft.com/cache",
+				"Identifier": "Microsoft.Winget.Source_8wekyb3d8bbwe",
+				"Name": "winget",
+				"Type": "Microsoft.PreIndexed.Package"
+			}
+		}
+	],
+	"WinGetVersion": "1.3.2691"
+}

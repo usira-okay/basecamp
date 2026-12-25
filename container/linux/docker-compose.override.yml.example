@@ -1,0 +1,11 @@
+# 選填：複製為同目錄的 docker-compose.override.yml（已被 .gitignore 排除）以按需掛載額外工作區。
+# Linux 來源目錄必須提前建立，且讓容器 UID/GID 1000 可讀寫。
+
+services:
+  dev:
+    volumes:
+      - type: bind
+        source: ~/basecamp/workspaces/Work
+        target: /workspace/Work
+        bind:
+          create_host_path: false

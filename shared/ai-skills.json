@@ -1,0 +1,22 @@
+[
+  {
+    "repo": "github/awesome-copilot",
+    "skills": ["copilot-sdk"]
+  },
+  {
+    "repo": "dotnet/skills",
+    "skills": ["dotnet-webapi"]
+  },
+  {
+    "repo": "DietrichGebert/ponytail",
+    "skills": ["*"]
+  },
+  {
+    "repo": "usira-okay/mattpocock-skills",
+    "skills": ["grilling"]
+  },
+  {
+    "repo": "usira-okay/skills",
+    "skills": ["copse"]
+  }
+]
