@@ -1,5 +1,6 @@
-# Windows 宿主機個人設定（請以 windows-host/config.example.ps1 為範本複製）
-windows-host/config.ps1
+# 宿主機個人設定（請分別以 windows-gui/config.example.ps1 與 linux-gui/config.example.env 為範本複製）
+windows-gui/config.ps1
+linux-gui/config.env
 
 # 容器環境變數、選填本機 Compose 擴充與持久化資料
 .env

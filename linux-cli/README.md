@@ -1,10 +1,10 @@
-# Linux 主機設定
+# Linux 純終端主機設定（linux-cli）
 
-此目錄用於存放 Linux 主機執行開發用 Docker 容器所需的設定腳本與設定範本。
+此目錄用於存放無頭（Headless）或純終端 Linux 主機執行開發用 Docker 容器所需的設定腳本與設定範本（若為 Ubuntu Desktop 26.04 圖形化桌面工作站，請改用彼此獨立的 [`../linux-gui/`](../linux-gui/) 流程）。
 
 ## 部署開發容器
 
-主機設定與容器部署分開進行。`setup-linux-host.ps1` 設定主機 SSH、sudo、時區，
+主機設定與容器部署分開進行。`setup-linux-cli.ps1` 設定主機 SSH、sudo、時區，
 安裝 Git／Docker 並將登入帳號加入 `docker` 群組，設定登入帳號的 ssh-agent，並建立
 `~/basecamp` 下的預設掛載目錄；不會複製專案或啟動 Compose。
 
@@ -48,21 +48,21 @@ Windows 設定則位於 `container/windows/`。兩平台的 Compose project name
 
 此目錄只有兩支腳本：
 
-- `setup-linux-host.ps1`：在 Windows 執行，複製公私鑰並驗證金鑰登入，再透過 SSH
-  在遠端執行 `setup-linux-host.sh`。
-- `setup-linux-host.sh`：在 Linux 執行的實際設定，分為 `system` 與 `agent` 兩個階段，
-  詳見 [setup-linux-host.sh 的兩個階段](#setup-linux-hostsh-的兩個階段)。
+- `setup-linux-cli.ps1`：在 Windows 執行，複製公私鑰並驗證金鑰登入，再透過 SSH
+  在遠端執行 `setup-linux-cli.sh`。
+- `setup-linux-cli.sh`：在 Linux 執行的實際設定，分為 `system` 與 `agent` 兩個階段，
+  詳見 [setup-linux-cli.sh 的兩個階段](#setup-linux-clish-的兩個階段)。
 
 在 Windows 的專案根目錄執行，將主機與登入帳號換成實際值：
 
 ```powershell
-.\linux-host\setup-linux-host.ps1 -HostName 192.0.2.10 -UserName alice
+.\linux-cli\setup-linux-cli.ps1 -HostName 192.0.2.10 -UserName alice
 ```
 
 可指定連接埠、公私鑰及主機時區：
 
 ```powershell
-.\linux-host\setup-linux-host.ps1 `
+.\linux-cli\setup-linux-cli.ps1 `
     -HostName linux.example.com `
     -UserName alice `
     -Port 2222 `
@@ -76,13 +76,13 @@ Windows 設定則位於 `container/windows/`。兩平台的 Compose project name
 sudo 權限，或直接使用 root；遠端須有 Bash、`base64`、`gzip` 與 `mktemp`，不需要
 預先複製此專案。執行前請保留一條原有 SSH 連線。
 
-`setup-linux-host.ps1` 的執行流程：
+`setup-linux-cli.ps1` 的執行流程：
 
 1. 檢查時區格式，並在 Windows 本機檢查公私鑰是否配對；加密私鑰會要求輸入保護密語。
 2. 使用目前可用的 SSH 登入方式，將兩份金鑰以原檔名複製至登入帳號的 `~/.ssh`，
    再將公鑰追加到 `authorized_keys`。
 3. 以指定私鑰驗證公鑰登入，成功才繼續；失敗時不修改主機設定。
-4. 開一條互動 SSH 連線，把 `setup-linux-host.sh` 傳到遠端暫存檔，先以 root
+4. 開一條互動 SSH 連線，把 `setup-linux-cli.sh` 傳到遠端暫存檔，先以 root
    （登入帳號為 root 時直接執行，否則使用 sudo）執行 `system` 階段，再以登入帳號
    本人執行 `agent` 階段並載入第 2 步複製的私鑰。暫存檔於結束時清除。
 5. 最後再以指定私鑰確認仍可登入。
@@ -96,7 +96,7 @@ sudo 權限，或直接使用 root；遠端須有 Bash、`base64`、`gzip` 與 `
 另外管理。名稱可使用 `Asia/Taipei`、`Etc/GMT+8`、`UTC` 等格式；空值、空白、
 路徑跳脫與 shell 特殊字元會在修改主機前拒絕。
 
-任一步驟失敗即停止。失敗的步驟由 `setup-linux-host.sh` 回復本身尚未完成的變更，
+任一步驟失敗即停止。失敗的步驟由 `setup-linux-cli.sh` 回復本身尚未完成的變更，
 已完成的步驟不會自動回復。
 
 ### 金鑰複製
@@ -138,14 +138,14 @@ ssh -p 22 -o IdentitiesOnly=yes -i "$env:USERPROFILE\.ssh\id_ed25519" alice@192.
 
 請依實際連接埠、帳號與主機修改上述指令；`-i` 指定的是私鑰，不是 `.pub` 公鑰。
 
-## setup-linux-host.sh 的兩個階段
+## setup-linux-cli.sh 的兩個階段
 
 也可以在 **Linux 主機**的專案根目錄直接執行。請先確認已能使用金鑰登入，並保留
 目前的 SSH 連線；直接執行時不會再要求確認金鑰登入。
 
 ```bash
-sudo bash linux-host/setup-linux-host.sh system alice Asia/Taipei
-bash linux-host/setup-linux-host.sh agent alice-key
+sudo bash linux-cli/setup-linux-cli.sh system alice Asia/Taipei
+bash linux-cli/setup-linux-cli.sh agent alice-key
 ```
 
 | 階段 | 執行身分 | 內容 |
@@ -275,12 +275,12 @@ docker compose version
 ### 步驟 5：登入帳號的 ssh-agent、zsh 提示列與 basecamp 資料目錄
 
 `agent` 階段以登入帳號本人執行，只有安裝套件與變更登入 shell 時使用 sudo
-（`setup-linux-host.ps1` 執行時 sudo 已免密碼）；root 登入時只設定 root 的 agent。
+（`setup-linux-cli.ps1` 執行時 sudo 已免密碼）；root 登入時只設定 root 的 agent。
 支援 Ubuntu／Debian，需要 apt 與可用的套件倉庫。新建立的設定檔權限為 `600`。
 
 傳入已存在於 `~/.ssh` 的私鑰檔名時，會在 agent 就緒後執行 `ssh-add ~/.ssh/檔名`，
 加密私鑰可能提示輸入保護密語；載入失敗會回報錯誤並停止。省略檔名時只設定 agent，
-不預載私鑰。`setup-linux-host.ps1` 會傳入剛複製的私鑰檔名，並停用 agent forwarding，
+不預載私鑰。`setup-linux-cli.ps1` 會傳入剛複製的私鑰檔名，並停用 agent forwarding，
 讓私鑰加入 Linux 主機的 agent。
 
 腳本建立共用的 `~/.ssh/basecamp-ssh-agent.sh`，並在 `.bashrc`、實際生效的 Bash
@@ -322,7 +322,7 @@ ssh -i ~/.ssh/work-key git@github.com
 ```
 
 互動登入 hook 本身不會掃描或重新載入私鑰。agent 重啟後，可在 Linux 重新執行
-`bash linux-host/setup-linux-host.sh agent 私鑰檔名`，或透過 `IdentityFile`／`ssh -i`
+`bash linux-cli/setup-linux-cli.sh agent 私鑰檔名`，或透過 `IdentityFile`／`ssh -i`
 按需載入。Linux 主機與容器的 agent 分開管理；此 agent 設定不啟用 forwarding、
 不新增 socket 掛載，也不修改 sshd 政策。
 

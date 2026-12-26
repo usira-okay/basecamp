@@ -1,4 +1,4 @@
-# 第三方游標資源授權聲明（`windows-host/Cursors/`）
+# 第三方游標資源授權聲明（`windows-gui/Cursors/`）
 
 本目錄（包含 `Numix Dark/` 與 `Numix Light/` 下之所有 `.cur`、`.ani` 與 `Install.inf` 檔案）為隨附之第三方桌面游標美術資源，與 `basecamp` 儲存庫中的原創佈建腳本及容器設定屬於**各自獨立作品之單純聚合（Mere Aggregation，依 GNU GPL v3.0 第 5 條定義）**：
 

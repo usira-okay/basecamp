@@ -2,11 +2,11 @@
 
 <#
 .SYNOPSIS
-複製公私鑰並驗證金鑰登入，再以 setup-linux-host.sh 設定 Linux SSH、sudo 免密碼、時區、Git 與 Docker，以及登入帳號的 ssh-agent。
+複製公私鑰並驗證金鑰登入，再以 setup-linux-cli.sh 設定 Linux SSH、sudo 免密碼、時區、Git 與 Docker，以及登入帳號的 ssh-agent。
 .DESCRIPTION
 先在 Windows 本機檢查公私鑰配對，透過目前可用的 SSH 登入方式將公私鑰以原檔名複製至 Linux 登入帳號的 ~/.ssh，
 並將公鑰加入 authorized_keys；Windows 原檔保留，私鑰副本保留加密與保護密語。
-以指定私鑰驗證金鑰登入成功後，開一條互動 SSH 連線，將同目錄的 setup-linux-host.sh 傳到遠端暫存檔並執行：
+以指定私鑰驗證金鑰登入成功後，開一條互動 SSH 連線，將同目錄的 setup-linux-cli.sh 傳到遠端暫存檔並執行：
 system 階段以 root（sudo 或 root 登入）依序限定 SSH 公鑰登入、設定 sudo 免密碼、設定時區、安裝 Git 與 Docker；
 agent 階段以登入帳號本人設定 ssh-agent，並載入剛複製的私鑰，再安裝 zsh、oh-my-zsh 與 Powerlevel10k。最後再以指定私鑰驗證一次金鑰登入。
 登入帳號必須已具備 sudo 權限，或直接使用 root；執行前請保留原有 SSH 連線。
@@ -24,9 +24,9 @@ SSH 登入帳號，也是授予 sudo 免密碼權限及設定 ssh-agent 的帳�
 .PARAMETER TimeZone
 主機時區名稱。省略時使用本機非空的 TZ 環境變數，否則為 Asia/Taipei；格式會在修改主機前檢查。
 .EXAMPLE
-.\linux-host\setup-linux-host.ps1 -HostName 192.0.2.10 -UserName alice
+.\linux-cli\setup-linux-cli.ps1 -HostName 192.0.2.10 -UserName alice
 .EXAMPLE
-.\linux-host\setup-linux-host.ps1 -HostName linux.example.com -UserName alice `
+.\linux-cli\setup-linux-cli.ps1 -HostName linux.example.com -UserName alice `
     -Port 2222 `
     -PublicKeyPath 'C:\Keys\alice.pub' `
     -PrivateKeyPath 'C:\Keys\alice' `
@@ -54,7 +54,7 @@ param(
 $ErrorActionPreference = 'Stop'
 $timeZonePattern = '^[A-Za-z][A-Za-z0-9_+-]*(/[A-Za-z0-9_+-]+)*\z'
 $defaultPublicKeyPath = Join-Path $env:USERPROFILE '.ssh/id_ed25519.pub'
-$setupScriptPath = Join-Path $PSScriptRoot 'setup-linux-host.sh'
+$setupScriptPath = Join-Path $PSScriptRoot 'setup-linux-cli.sh'
 $reservedFileNames = @(
     'authorized_keys', 'authorized_keys2', 'config', 'config-work', 'known_hosts', 'known_hosts2',
     'environment', 'rc', 'basecamp-ssh-agent.sh'
@@ -75,8 +75,8 @@ $messages = @{
     InstallFailed = '公私鑰安裝失敗，已停止，未修改 SSH 登入政策。'
     VerifyKey = '正在驗證指定金鑰登入。'
     VerifyFailed = '指定金鑰登入失敗，已停止，未修改 SSH 登入政策。'
-    RunSetup = '金鑰登入成功，開始執行 setup-linux-host.sh；請依提示輸入 sudo 密碼與私鑰保護密語。'
-    SetupFailed = 'setup-linux-host.sh 未成功完成；請查看遠端訊息並保留原有 SSH 連線。'
+    RunSetup = '金鑰登入成功，開始執行 setup-linux-cli.sh；請依提示輸入 sudo 密碼與私鑰保護密語。'
+    SetupFailed = 'setup-linux-cli.sh 未成功完成；請查看遠端訊息並保留原有 SSH 連線。'
     FinalVerifyFailed = '設定已套用，但最後的金鑰登入驗證失敗；請保留原有 SSH 連線並檢查主機。'
     Done = '完成：公私鑰已複製，SSH 僅允許公鑰登入，sudo 免密碼、主機時區、Git 與 Docker，以及登入帳號的 ssh-agent 與 zsh／Powerlevel10k 皆已設定。'
 }
@@ -112,7 +112,7 @@ function ConvertTo-GzipBase64 {
 function Invoke-LinuxHostSetup {
     <#
     .SYNOPSIS
-    依序確認本機金鑰、安全複製公私鑰、驗證登入，再於單一互動連線執行 setup-linux-host.sh 的兩個階段。
+    依序確認本機金鑰、安全複製公私鑰、驗證登入，再於單一互動連線執行 setup-linux-cli.sh 的兩個階段。
     #>
     param(
         [string]$HostName,
@@ -236,7 +236,7 @@ else
     mkdir -m 700 -- "$ssh_dir"
 fi
 chmod 700 "$ssh_dir"
-work_dir="$(mktemp -d "$ssh_dir/.setup-linux-host-keys.XXXXXX")"
+work_dir="$(mktemp -d "$ssh_dir/.setup-linux-cli-keys.XXXXXX")"
 trap 'rm -rf -- "$work_dir"' EXIT
 trap 'exit 1' HUP INT TERM
 public_name="$(printf '%s' '__PUBLIC_NAME_BASE64__' | base64 -d)"
