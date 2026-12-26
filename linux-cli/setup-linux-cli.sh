@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 
-# 設定 Linux 主機，分為兩個階段：
-#   sudo bash linux-host/setup-linux-host.sh system 使用者名稱 時區
+# 設定 Linux 純終端主機（CLI／Server），分為兩個階段：
+#   sudo bash linux-cli/setup-linux-cli.sh system 使用者名稱 時區
 #     以 root 依序限定 SSH 公鑰登入、設定 sudo 免密碼、設定時區、安裝 Git 與 Docker 並將帳號加入 docker 群組。
-#   bash linux-host/setup-linux-host.sh agent [已存在於 ~/.ssh 的私鑰檔名]
+#   bash linux-cli/setup-linux-cli.sh agent [已存在於 ~/.ssh 的私鑰檔名]
 #     以登入帳號本人設定 SSH agent、zsh／oh-my-zsh／Powerlevel10k 與 ~/basecamp 資料目錄；僅套件安裝與變更登入 shell 使用 sudo。
 
 set -Eeuo pipefail
@@ -34,7 +34,7 @@ readonly SUDO_INCLUDEDIR_PATTERN='^[[:blank:]]*[@#]includedir[[:blank:]]+/etc/su
 readonly SUDO_RULE_PREFIX='99-'
 readonly SUDO_RULE_SUFFIX='-nopasswd'
 readonly SUDO_RULE_SPEC='ALL=(ALL:ALL) NOPASSWD: ALL'
-readonly SUDO_TEMP_TEMPLATE="${SUDOERS_DIR}/.setup-linux-host-sudo.XXXXXX"
+readonly SUDO_TEMP_TEMPLATE="${SUDOERS_DIR}/.setup-linux-cli-sudo.XXXXXX"
 
 # Git 與 Docker
 readonly APT_SOURCE_FILE='/etc/apt/sources.list'
@@ -52,7 +52,7 @@ readonly DOCKER_DIRECTORY_MODE='0755'
 readonly DOCKER_CONFIG_FILE_MODE='0644'
 readonly DOCKER_CODENAME_PATTERN='^[a-z][a-z0-9-]*$'
 readonly DOCKER_SOURCE_COMMENT_PATTERN='^[[:blank:]]*#'
-readonly DOCKER_TEMP_TEMPLATE='/tmp/setup-linux-host-docker.XXXXXX'
+readonly DOCKER_TEMP_TEMPLATE='/tmp/setup-linux-cli-docker.XXXXXX'
 readonly DOCKER_PACKAGE_STATUS_FORMAT='${Package}\t${db:Status-Status}\n'
 readonly DOCKER_INSTALLED_STATUS='installed'
 readonly DOCKER_SOURCE_TEMPLATE=$'Types: deb\nURIs: %s/%s\nSuites: %s\nComponents: stable\nArchitectures: %s\nSigned-By: %s\n'
@@ -99,7 +99,7 @@ readonly -a BASECAMP_DIRECTORIES=(
 )
 
 declare -Ar MESSAGES=(
-    [usage]='用法：sudo bash linux-host/setup-linux-host.sh system 使用者名稱 時區｜bash linux-host/setup-linux-host.sh agent [已存在於 ~/.ssh 的私鑰檔名]'
+    [usage]='用法：sudo bash linux-cli/setup-linux-cli.sh system 使用者名稱 時區｜bash linux-cli/setup-linux-cli.sh agent [已存在於 ~/.ssh 的私鑰檔名]'
     [error_prefix]='錯誤：'
     [root]='system 階段請使用 sudo 或 root 執行。'
     [linux]='此腳本僅支援 Linux 主機。'
@@ -605,7 +605,7 @@ agent_configure() {
     "${package_command[@]}" install -y --no-remove "${AGENT_PACKAGES[@]}"
 
     [[ -d "${AGENT_SSH_DIR}" ]] || mkdir -m "${AGENT_DIRECTORY_MODE}" -- "${AGENT_SSH_DIR}"
-    AGENT_WORK_DIR="$(mktemp -d "${HOME}/.setup-linux-host-agent.XXXXXX")"
+    AGENT_WORK_DIR="$(mktemp -d "${HOME}/.setup-linux-cli-agent.XXXXXX")"
     cat > "${AGENT_WORK_DIR}/helper" <<'EOF'
 # BEGIN basecamp-ssh-agent
 case $- in

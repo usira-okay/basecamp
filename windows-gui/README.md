@@ -1,6 +1,6 @@
-# Windows 宿主機佈建（windows-host）
+# Windows GUI 工作站佈建（windows-gui）
 
-Windows 開發環境佈建腳本。依序完成系統設定、應用程式安裝、Node.js、Python、Git、PowerShell 個人環境與 Windows Terminal 設定。
+Windows 圖形化開發工作站佈建腳本。依序完成系統設定、應用程式安裝、Node.js、Python、Git、PowerShell 個人環境與 Windows Terminal 設定。
 
 ## 支援範圍
 

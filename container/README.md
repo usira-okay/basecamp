@@ -28,7 +28,9 @@ containers，Linux 請使用 x86-64 主機上的 rootful Docker Engine 與 Compo
 shared/
   global-instructions.md
   ai-skills.json
-linux-host/
+windows-gui/
+linux-gui/
+linux-cli/
 container/
   Dockerfile
   compose-entrypoint.sh
@@ -92,11 +94,11 @@ docker compose ps
 
 ### Linux 主機
 
-先安裝 rootful Docker Engine 與 Compose v2；Ubuntu／Debian 的主機準備方式見
-[Linux 主機設定](../linux-host/README.md)。該目錄的 `setup-linux-host.ps1` 透過 SSH
-執行 `setup-linux-host.sh`，設定主機 SSH、sudo、時區、安裝 Git／Docker，並設定
-登入帳號的 ssh-agent 與 `~/basecamp` 預設掛載目錄，不會部署或啟動 Compose。
-主機時區可透過 PowerShell 的 `-TimeZone` 指定，省略時取本機非空的 `TZ` 環境變數，
+先安裝 rootful Docker Engine 與 Compose v2：
+- 純終端無頭 Ubuntu／Debian 主機準備方式見 [Linux 純終端主機設定](../linux-cli/README.md)。該目錄的 `setup-linux-cli.ps1` 透過 SSH 執行 `setup-linux-cli.sh`，設定主機 SSH、sudo、時區、安裝 Git／Docker，並設定登入帳號的 ssh-agent 與 `~/basecamp` 預設掛載目錄。
+- Ubuntu Desktop 26.04 圖形化工作站準備方式見 [Linux GUI 工作站佈建](../linux-gui/README.md)，其 `1-system.sh` 同樣會安裝原生 Docker Engine 並建立 `~/basecamp` 預設掛載目錄。
+
+主機準備腳本不會部署或啟動 Compose。`setup-linux-cli.ps1` 的主機時區可透過 PowerShell 的 `-TimeZone` 指定，省略時取本機非空的 `TZ` 環境變數，
 否則使用 `Asia/Taipei`；容器 `.env` 的 `TZ` 仍須另行設定，不會自動套用到主機。
 
 將專案 checkout 或複製到 Linux 主機，至少保留 `shared/`、`container/linux/` 與
@@ -118,7 +120,7 @@ Linux 預設工作區同樣掛載 `SourceCode` 與 `Shared`；如需額外工作
 sudo（sudo 會將家目錄換成 `/root`）。所有 bind source 都必須提前存在；單一檔案
 `CLAUDE_JSON` 缺少時也會直接停止。
 
-`bash linux-host/setup-linux-host.sh agent` 會建立所有預設目錄，以及內容為 `{}`
+`bash linux-cli/setup-linux-cli.sh agent`（或 `bash linux-gui/1-system.sh`）會建立所有預設目錄，以及內容為 `{}`
 的 `.claude.json`；既有檔案與目錄保留不動。若更改 `.env` 路徑，請依實際位置與
 權限自行準備。
 
