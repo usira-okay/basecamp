@@ -7,9 +7,9 @@
 | 目錄 | 職責 | 詳細文件 |
 | --- | --- | --- |
 | [`shared/`](./shared/) | 跨宿主機與容器共用的 AI 全域開發規範（`global-instructions.md`）與 Skills 安裝清單（`ai-skills.json`） | 本頁下方說明 |
-| [`windows-gui/`](./windows-gui/) | Windows 圖形工作站裸機佈建腳本（系統設定、WinGet／Scoop、fnm、uv、PowerShell 7 Profile、Windows Terminal、AutoHotkey v2 與本機 AI 環境） | [windows-gui/README.md](./windows-gui/README.md) |
+| [`windows-gui/`](./windows-gui/) | Windows 圖形工作站裸機佈建腳本（系統設定、WinGet／Scoop、nvm、uv、PowerShell 7 Profile、Windows Terminal、AutoHotkey v2 與本機 AI 環境） | [windows-gui/README.md](./windows-gui/README.md) |
 | [`linux-cli/`](./linux-cli/) | Ubuntu／Debian 純終端無頭主機初始化腳本（SSH 僅限公鑰登入、免密 sudo、時區、Docker Engine、zsh／Powerlevel10k 與 `~/basecamp` 掛載目錄） | [linux-cli/README.md](./linux-cli/README.md) |
-| [`container/`](./container/) | 支援 Windows 與 Linux 宿主機的 Ubuntu 24.04 開發容器（.NET、Node.js、Rust／Tauri、`cargo-xwin`、Python／uv、SSH Server 與 AI CLI 持久化） | [container/README.md](./container/README.md) |
+| [`container/`](./container/) | 支援 Windows 與 Linux 宿主機的 Ubuntu 24.04 開發容器（.NET、Node.js／nvm、Rust／Tauri、`cargo-xwin`、Python／uv、SSH Server 與 AI CLI 持久化） | [container/README.md](./container/README.md) |
 
 ## 快速導覽
 

@@ -155,7 +155,7 @@ RUN git clone --depth=1 https://github.com/ohmyzsh/ohmyzsh.git "${HOME}/.oh-my-z
     && cp "${HOME}/.oh-my-zsh/templates/zshrc.zsh-template" "${HOME}/.zshrc"
 
 RUN mkdir -p "${NVM_DIR}" \
-    && curl -fsSL https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.3/install.sh | bash \
+    && curl -fsSL https://raw.githubusercontent.com/nvm-sh/nvm/v0.42.0/install.sh | bash \
     && printf '%s\n' \
         '@agentclientprotocol/codex-acp' \
         '@agentclientprotocol/claude-agent-acp' \

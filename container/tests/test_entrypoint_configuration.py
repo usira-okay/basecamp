@@ -218,6 +218,54 @@ dotnet() {{
         )
         self.assertNotEqual(malformed.returncode, 0)
 
+    def test_configure_acp_tools_maintains_nvm_default_packages_and_installs_missing(self):
+        """驗證 NVM default-packages 冪等寫入與各已安裝 Node 版本的缺漏 ACP 工具補裝。"""
+        nvm_dir = self.temp_dir / "nvm"
+        nvm_dir.mkdir()
+        log_file = self.temp_dir / "nvm-npm.log"
+
+        (nvm_dir / "nvm.sh").write_text(
+            f'nvm() {{ printf "nvm %s\\n" "$*" >> "{log_file}"; }}\n',
+            encoding="utf-8",
+        )
+
+        # v26.0.0：兩個 ACP 工具皆已存在且可執行
+        v26_bin = nvm_dir / "versions" / "node" / "v26.0.0" / "bin"
+        v26_bin.mkdir(parents=True)
+        for tool in ("codex-acp", "claude-agent-acp"):
+            tool_path = v26_bin / tool
+            tool_path.write_text("#!/bin/sh\n", encoding="utf-8")
+            tool_path.chmod(0o755)
+
+        # v24.0.0：僅安裝了 codex-acp，缺少 claude-agent-acp
+        v24_bin = nvm_dir / "versions" / "node" / "v24.0.0" / "bin"
+        v24_bin.mkdir(parents=True)
+        v24_codex = v24_bin / "codex-acp"
+        v24_codex.write_text("#!/bin/sh\n", encoding="utf-8")
+        v24_codex.chmod(0o755)
+
+        mock_npm = f'npm() {{ printf "npm %s\\n" "$*" >> "{log_file}"; }}'
+        for _ in range(2):
+            res = self._run_bash(f'{mock_npm}\nconfigure_acp_tools "{nvm_dir}"')
+            self.assertEqual(res.returncode, 0, res.stderr)
+
+        default_pkgs = (nvm_dir / "default-packages").read_text(encoding="utf-8").splitlines()
+        self.assertEqual(
+            default_pkgs,
+            ["@agentclientprotocol/codex-acp", "@agentclientprotocol/claude-agent-acp"],
+        )
+
+        logged_lines = log_file.read_text(encoding="utf-8").splitlines()
+        self.assertEqual(
+            logged_lines,
+            [
+                "nvm use --silent v24.0.0",
+                "npm install -g @agentclientprotocol/claude-agent-acp",
+                "nvm use --silent v24.0.0",
+                "npm install -g @agentclientprotocol/claude-agent-acp",
+            ],
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

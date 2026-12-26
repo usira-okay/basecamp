@@ -27,7 +27,7 @@
 		{
 			"Packages": [
 				{
-					"PackageIdentifier": "Schniz.fnm"
+					"PackageIdentifier": "AuthorSoftware.NVMWindows"
 				},
 				{
 					"PackageIdentifier": "Google.Chrome"

@@ -11,7 +11,7 @@ foreach ($name in @('GitName', 'GitEmail')) {
         throw "config.ps1 的 $name 不可為空白。"
     }
 }
-foreach ($command in @('pwsh', 'dotnet', 'git', 'fnm', 'npx', 'uv', 'oh-my-posh')) {
+foreach ($command in @('pwsh', 'dotnet', 'git', 'nvm', 'npx', 'uv', 'oh-my-posh')) {
     if (-not (Get-Command $command -ErrorAction SilentlyContinue)) {
         throw "找不到 $command，請先完成第 0–4 階段，再重新開啟一般權限的 PowerShell。"
     }
@@ -67,7 +67,6 @@ oh-my-posh init pwsh --config "$env:POSH_THEMES_PATH\gmay.omp.json" | Invoke-Exp
 Import-Module PSReadLine
 Set-PSReadLineOption -PredictionSource History -PredictionViewStyle ListView
 Import-Module Terminal-Icons
-fnm env --use-on-cd --shell powershell | Out-String | Invoke-Expression
 
 function de {
     <# .SYNOPSIS 進入指定 Docker 容器的互動式 Shell。 #>
