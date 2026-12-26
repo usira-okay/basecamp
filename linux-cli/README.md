@@ -1,6 +1,6 @@
 # Linux 純終端主機設定（linux-cli）
 
-此目錄用於存放無頭（Headless）或純終端 Linux 主機執行開發用 Docker 容器所需的設定腳本與設定範本（若為 Ubuntu Desktop 26.04 圖形化桌面工作站，請改用彼此獨立的 [`../linux-gui/`](../linux-gui/) 流程）。
+此目錄用於存放無頭（Headless）或純終端 Linux 主機執行開發用 Docker 容器所需的設定腳本與設定範本。
 
 ## 部署開發容器
 
