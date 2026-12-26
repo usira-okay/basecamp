@@ -119,9 +119,11 @@ configure_ai_config_dirs() {
 }
 
 configure_acp_tools() {
+    local nvm_dir="${1:-${DEV_HOME}/.nvm}"
+
     # 確保 NVM default-packages 存在，使日後透過 nvm install 安裝的 Node 版本亦自動包含
-    local default_packages_file="${DEV_HOME}/.nvm/default-packages"
-    if [[ -d "${DEV_HOME}/.nvm" ]]; then
+    local default_packages_file="${nvm_dir}/default-packages"
+    if [[ -d "${nvm_dir}" ]]; then
         local pkg
         for pkg in "@agentclientprotocol/codex-acp" "@agentclientprotocol/claude-agent-acp"; do
             if [[ ! -f "${default_packages_file}" ]] || ! grep -Fxq "${pkg}" "${default_packages_file}"; then
@@ -131,9 +133,9 @@ configure_acp_tools() {
     fi
 
     # 檢查所有已安裝的 Node 版本是否缺少 ACP 工具；若缺少則補齊安裝
-    if [[ -s "${DEV_HOME}/.nvm/nvm.sh" ]]; then
+    if [[ -s "${nvm_dir}/nvm.sh" ]]; then
         local node_dir version_name
-        for node_dir in "${DEV_HOME}/.nvm/versions/node/"*; do
+        for node_dir in "${nvm_dir}/versions/node/"*; do
             [[ -d "${node_dir}" ]] || continue
             version_name="${node_dir##*/}"
             local -a missing_for_ver=()
@@ -143,7 +145,7 @@ configure_acp_tools() {
             if (( ${#missing_for_ver[@]} > 0 )); then
                 printf 'installing missing ACP tools for Node %s: %s\n' "${version_name}" "${missing_for_ver[*]}"
                 (
-                    source "${DEV_HOME}/.nvm/nvm.sh"
+                    source "${nvm_dir}/nvm.sh"
                     nvm use --silent "${version_name}" >/dev/null
                     npm install -g "${missing_for_ver[@]}"
                 ) || printf 'warning: failed to install ACP tools for Node %s\n' "${version_name}" >&2
