@@ -12,6 +12,12 @@
   2. **高雜訊探索隔離**：跨模組大規模搜尋、長篇日誌排查或獨立研究需隔離 Context Window。
 - **委派邊界與驗收**：主 Agent 須提供明確的目標、範圍、限制、輸入與預期產出，並負責整合與驗證 SubAgent 結果；若指定 SubAgent 不可用或能力不足，自動改用能力相當／更高的替代方案或由主 Agent 直接執行。
 
+### LazyProcess 多 AI 協作
+
+- **啟用偵測與工具**：當對話執行於 LazyProcess 且已啟用跨 AI 協作時，環境會掛載 `lazyprocess_collaboration` MCP 服務（提供 `list_collaborators`、`collaborate`、`read_collaboration_thread`，底層以同專案 SQLite 交換訊息並支援多跳網狀會診）；若當前環境未掛載該 MCP，則維持由主 Agent 或 CLI 原生 SubAgent 執行。
+- **按需協作情境（選用能力）**：單純、局部的日常修改仍由主 Agent 直接完成，同工具內的平行子任務或高雜訊探索優先使用 CLI 原生 SubAgent；當使用者要求與其他 AI 討論，或任務涉及**跨模型交叉審查（Code Review／盲點檢核）、高風險或複雜架構設計會診、棘手問題多角度除錯、或借重不同 AI／模型專長（如 Codex、Claude、Antigravity）平行分析與分工**時，可主動先以 `list_collaborators` 確認可用模型、權限與近期討論串，再以 `collaborate` 發起多模型並行會診或指定 `threadId` 多輪追問（需要時以 `read_collaboration_thread` 讀取完整討論紀錄）。
+- **權限邊界與收斂驗收**：嚴格遵循對話設定的讀寫／終端權限與統籌角色建議（`coordinatorSuggestion`）——唯讀模式下的協作 AI 僅負責讀取搜尋與回饋分析建議，不得嘗試寫檔或執行終端指令；開放多 AI 讀寫時須明確劃分修改範圍，避免同時覆寫同一檔案。協作訊息應精簡聚焦（大型內容指引對方直接讀檔），達跳數或回合呼叫上限時立即收斂結論不再轉發，並由主對話 AI 負責綜合裁決、驗證與最終交付。
+
 ### Git Worktree、任務驗證與 Commit 規範
 
 - **Worktree 隔離（Copse 優先）**：當任務需異動受 Git 版控的檔案且使用者未另外指示時，若當前仍位於主工作樹（尚未處於任務專屬的 linked worktree）且非直接延續當前未提交變更，優先依 `copse` skill（`copse`／`git_worktree_copse`）建立帶語意化新分支（`--new-branch`；若原分支或需求含 `VSTS\d+` 須保留該編號以避免 detached HEAD 及分支前綴遺失）的獨立 worktree，並於該 worktree 內完成修改與驗證。交付時須回報實際 worktree 路徑與分支名稱，未獲指示前不自動合併或刪除 worktree；純唯讀查詢／審查、已處於目標 linked worktree（含 SubAgent 獲指派之工作目錄），或環境未安裝 `copse`（不自行安裝，退回原工作樹處理並提示）時免新建 worktree。
