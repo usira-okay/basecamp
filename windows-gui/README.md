@@ -64,6 +64,7 @@ Windows 圖形化開發工作站佈建腳本。依序完成系統設定、應用
 | FFmpeg | WinGet community | `Gyan.FFmpeg` |
 | AutoHotkey | WinGet community | `AutoHotkey.AutoHotkey`，不指定版本，使用來源最新可用版本 |
 | Argus | WinGet community | `Ray-lea.Argus`，取代舊有 CoreTemp；背景常駐與接管工作管理員由其首次啟動精靈設定 |
+| PawnIO | WinGet community | `namazso.PawnIO`，可腳本化核心層驅動，供 Argus 等監控工具讀取核心感測器（溫度、功耗等） |
 | WinSCP | WinGet community | `WinSCP.WinSCP`，取代不在 WinGet 套件庫中的 FileZilla |
 | NVM for Windows／uv | WinGet community | `AuthorSoftware.NVMWindows`（v2）、`astral-sh.uv`，分別管理 Node.js 與 Python |
 | LINE 桌面版 | WinGet Microsoft Store | `XPFCC4CD725961` |
